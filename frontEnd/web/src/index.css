@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --main: #2563EB;
+    --bg: #F8FAFC;
+    --card: #746a6a;
+    --text: #0F172A;
+    --subtext: #64748B;
+    --border: #E2E8F0;
+}
+
+.dark {
+    --main: #60A5FA;
+    --bg: #0F172A;
+    --card: #90aad3;
+    --text: #F1F5F9;
+    --subtext: #94A3B8;
+    --border: #334155;
+}
+
+@theme inline {
+    --color-main: var(--main);
+    --color-bg: var(--bg);
+    --color-card: var(--card);
+    --color-text: var(--text);
+    --color-subtext: var(--subtext);
+    --color-border: var(--border);
+}
+
+/* Default border color */
+@layer base {
+
+    *,
+    ::before,
+    ::after,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--border);
+    }
+}
+
+/* Root */
+#root {
+    @apply flex h-dvh flex-col bg-bg text-text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--subtext);
+}
